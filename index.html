@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พักหายใจ — ฝึกสมาธิและจัดการความเครียดระยะสั้น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141c19;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e8f0ec;
+      --text-muted: #9eb0a6;
+      --accent: #7cb498;
+      --accent-soft: rgba(124, 180, 152, 0.22);
+      --accent-glow: rgba(124, 180, 152, 0.35);
+      --btn-text: #101815;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6f2;
+      --surface: rgba(26, 46, 38, 0.05);
+      --surface-hover: rgba(26, 46, 38, 0.09);
+      --border: rgba(26, 46, 38, 0.12);
+      --text: #1f2e28;
+      --text-muted: #5a6f66;
+      --accent: #4d8068;
+      --accent-soft: rgba(77, 128, 104, 0.16);
+      --accent-glow: rgba(77, 128, 104, 0.25);
+      --btn-text: #f7faf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Anuphan', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: background 0.2s ease, opacity 0.3s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 32px;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .headline {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: opacity 0.5s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.5s ease;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .pill {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--btn-text);
+      font-weight: 500;
+    }
+
+    body.running .fade-when-running {
+      opacity: 0.32;
+    }
+
+    body.running .fade-when-running:hover {
+      opacity: 0.95;
+    }
+
+    .circle-stage {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .breathing-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      box-shadow: 0 0 60px var(--accent-glow);
+      transform: scale(0.78);
+      transition: transform 4s ease-in-out;
+    }
+
+    .breathing-core {
+      position: relative;
+      z-index: 2;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    #phaseLabel {
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    #phaseSec {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .timer-display {
+      font-size: 2.3rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .stats {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .complete-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 26px;
+      max-width: 420px;
+      gap: 12px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .complete-card.show {
+      display: flex;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 24px;
+      transition: opacity 0.5s ease;
+    }
+
+    .mixer {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .mixer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 110px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>พักหายใจ</span>
+    </div>
+    <div class="header-actions">
+      <button id="muteBtn" class="icon-btn" title="คีย์ลัด: M">🔊 เปิดเสียง</button>
+      <button id="themeBtn" class="icon-btn">☀️ โหมดสว่าง</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="headline fade-when-running">พักสมองสักครู่... แล้วค่อยไปต่อ</p>
+
+    <div class="controls-row fade-when-running">
+      <div class="pill-group" id="durationGroup">
+        <button class="pill active" data-minutes="3">3 นาที</button>
+        <button class="pill" data-minutes="5">5 นาที</button>
+      </div>
+
+      <div class="pill-group" id="modeGroup">
+        <button class="pill active" data-mode="stress">เครียด (4-4-4-4)</button>
+        <button class="pill" data-mode="sleepy">ง่วงบ่าย (4-2-6)</button>
+        <button class="pill" data-mode="fast">ใจเต้นเร็ว (4-7-8)</button>
+      </div>
+    </div>
+
+    <div class="circle-stage">
+      <div class="breathing-ring" id="ring"></div>
+      <div class="breathing-core">
+        <div id="phaseLabel">พร้อมพัก</div>
+        <div id="phaseSec">กดเริ่มเพื่อหายใจ</div>
+      </div>
+    </div>
+
+    <div class="timer-display" id="timerDisplay">03:00</div>
+
+    <div class="action-row">
+      <button id="startPauseBtn" class="btn-primary">▶ เริ่มพัก</button>
+      <button id="resetBtn" class="btn-secondary">รีเซ็ต</button>
+    </div>
+
+    <div class="complete-card" id="completeCard">
+      <strong>ยอดเยี่ยมมาก</strong>
+      <p id="completeMsg">พักสมองครบแล้ว ดื่มน้ำสักอึกแล้วกลับไปลุยต่อแบบใจเย็นๆ นะ</p>
+      <button id="extendBtn" class="btn-secondary">พักต่ออีก 2 นาที</button>
+    </div>
+
+    <div class="stats" id="statsText">วันนี้คุณพักดูแลใจไปแล้ว 0 ครั้ง</div>
+  </main>
+
+  <footer class="fade-when-running">
+    <div class="mixer">
+      <label class="mixer-item">
+        <span>ฝนตก</span>
+        <input type="range" id="rainVol" min="0" max="1" step="0.05" value="0.35" />
+      </label>
+      <label class="mixer-item">
+        <span>ป่าไม้</span>
+        <input type="range" id="forestVol" min="0" max="1" step="0.05" value="0.15" />
+      </label>
+      <label class="mixer-item">
+        <span>คลื่นทะเล</span>
+        <input type="range" id="oceanVol" min="0" max="1" step="0.05" value="0.0" />
+      </label>
+    </div>
+  </footer>
+
+  <script>
+    const PATTERNS = {
+      stress: [
+        { label: 'หายใจเข้า', sec: 4, scale: 1.32 },
+        { label: 'กลั้นไว้', sec: 4, scale: 1.32 },
+        { label: 'หายใจออก', sec: 4, scale: 0.78 },
+        { label: 'กลั้นไว้', sec: 4, scale: 0.78 }
+      ],
+      sleepy: [
+        { label: 'หายใจเข้า', sec: 4, scale: 1.32 },
+        { label: 'กลั้นไว้', sec: 2, scale: 1.32 },
+        { label: 'หายใจออก', sec: 6, scale: 0.78 }
+      ],
+      fast: [
+        { label: 'หายใจเข้า', sec: 4, scale: 1.32 },
+        { label: 'กลั้นไว้', sec: 7, scale: 1.32 },
+        { label: 'หายใจออก', sec: 8, scale: 0.78 }
+      ]
+    };
+
+    let selectedMinutes = 3;
+    let remainingSec = 180;
+    let currentMode = 'stress';
+    let isRunning = false;
+    let timerInterval = null;
+    let phaseIndex = 0;
+    let phaseRemaining = 0;
+    let isMuted = false;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const phaseLabel = document.getElementById('phaseLabel');
+    const phaseSec = document.getElementById('phaseSec');
+    const ring = document.getElementById('ring');
+    const startPauseBtn = document.getElementById('startPauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const completeCard = document.getElementById('completeCard');
+    const completeMsg = document.getElementById('completeMsg');
+    const extendBtn = document.getElementById('extendBtn');
+    const statsText = document.getElementById('statsText');
+
+    // Daily stats in localStorage
+    function getTodayKey() {
+      const d = new Date();
+      return `pak_haijai_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
+    }
+
+    function updateStatsUI() {
+      const count = parseInt(localStorage.getItem(getTodayKey()) || '0', 10);
+      statsText.textContent = `วันนี้คุณพักดูแลใจไปแล้ว ${count} ครั้ง`;
+    }
+
+    function incrementStats() {
+      const key = getTodayKey();
+      const count = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+      localStorage.setItem(key, String(count));
+      updateStatsUI();
+    }
+
+    // Web Audio API Ambient Sound Synthesizer
+    let audioCtx = null;
+    let masterGain = null;
+    const gains = { rain: null, forest: null, ocean: null };
+
+    function createNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.5;
+      }
+      return buffer;
+    }
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = isMuted ? 0 : 0.8;
+      masterGain.connect(audioCtx.destination);
+
+      const buffer = createNoiseBuffer(audioCtx);
+
+      // Rain
+      const rainSrc = audioCtx.createBufferSource();
+      rainSrc.buffer = buffer;
+      rainSrc.loop = true;
+      const rainFilter = audioCtx.createBiquadFilter();
+      rainFilter.type = 'highpass';
+      rainFilter.frequency.value = 800;
+      gains.rain = audioCtx.createGain();
+      gains.rain.gain.value = 0;
+      rainSrc.connect(rainFilter).connect(gains.rain).connect(masterGain);
+      rainSrc.start();
+
+      // Forest (gentle wind)
+      const forestSrc = audioCtx.createBufferSource();
+      forestSrc.buffer = buffer;
+      forestSrc.loop = true;
+      const forestFilter = audioCtx.createBiquadFilter();
+      forestFilter.type = 'bandpass';
+      forestFilter.frequency.value = 420;
+      forestFilter.Q.value = 1.2;
+      gains.forest = audioCtx.createGain();
+      gains.forest.gain.value = 0;
+      forestSrc.connect(forestFilter).connect(gains.forest).connect(masterGain);
+      forestSrc.start();
+
+      // Ocean (deep slow lowpass)
+      const oceanSrc = audioCtx.createBufferSource();
+      oceanSrc.buffer = buffer;
+      oceanSrc.loop = true;
+      const oceanFilter = audioCtx.createBiquadFilter();
+      oceanFilter.type = 'lowpass';
+      oceanFilter.frequency.value = 260;
+      gains.ocean = audioCtx.createGain();
+      gains.ocean.gain.value = 0;
+      oceanSrc.connect(oceanFilter).connect(gains.ocean).connect(masterGain);
+      oceanSrc.start();
+    }
+
+    function applyVolumes() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      if (isRunning && !isMuted) {
+        gains.rain.gain.setTargetAtTime(parseFloat(document.getElementById('rainVol').value) * 0.25, now, 0.3);
+        gains.forest.gain.setTargetAtTime(parseFloat(document.getElementById('forestVol').value) * 0.35, now, 0.3);
+        gains.ocean.gain.setTargetAtTime(parseFloat(document.getElementById('oceanVol').value) * 0.45, now, 0.3);
+      } else {
+        gains.rain.gain.setTargetAtTime(0, now, 0.5);
+        gains.forest.gain.setTargetAtTime(0, now, 0.5);
+        gains.ocean.gain.setTargetAtTime(0, now, 0.5);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSec);
+    }
+
+    function applyPhase(step) {
+      phaseLabel.textContent = step.label;
+      phaseSec.textContent = `${phaseRemaining} วิ`;
+      ring.style.transition = `transform ${step.sec}s ease-in-out`;
+      ring.style.transform = `scale(${step.scale})`;
+    }
+
+    function startSession() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      completeCard.classList.remove('show');
+      if (remainingSec <= 0) remainingSec = selectedMinutes * 60;
+
+      if (phaseRemaining <= 0) {
+        const pattern = PATTERNS[currentMode];
+        phaseIndex = 0;
+        phaseRemaining = pattern[0].sec;
+        applyPhase(pattern[0]);
+      }
+
+      isRunning = true;
+      document.body.classList.add('running');
+      startPauseBtn.textContent = '⏸ พักชั่วคราว';
+      applyVolumes();
+
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        phaseRemaining--;
+        updateTimerUI();
+
+        if (remainingSec <= 0) {
+          finishSession();
+          return;
+        }
+
+        if (remainingSec <= 5 && audioCtx) {
+          masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 1.5);
+        }
+
+        const pattern = PATTERNS[currentMode];
+        if (phaseRemaining <= 0) {
+          phaseIndex = (phaseIndex + 1) % pattern.length;
+          phaseRemaining = pattern[phaseIndex].sec;
+          applyPhase(pattern[phaseIndex]);
+        } else {
+          phaseSec.textContent = `${phaseRemaining} วิ`;
+        }
+      }, 1000);
+    }
+
+    function pauseSession() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.body.classList.remove('running');
+      startPauseBtn.textContent = '▶ เริ่มต่อ';
+      applyVolumes();
+    }
+
+    function resetSession() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.body.classList.remove('running');
+      remainingSec = selectedMinutes * 60;
+      phaseIndex = 0;
+      phaseRemaining = 0;
+      updateTimerUI();
+      phaseLabel.textContent = 'พร้อมพัก';
+      phaseSec.textContent = 'กดเริ่มเพื่อหายใจ';
+      ring.style.transition = 'transform 0.6s ease';
+      ring.style.transform = 'scale(0.78)';
+      startPauseBtn.textContent = '▶ เริ่มพัก';
+      completeCard.classList.remove('show');
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.8, audioCtx.currentTime, 0.2);
+      }
+      applyVolumes();
+    }
+
+    function finishSession() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.body.classList.remove('running');
+      remainingSec = 0;
+      updateTimerUI();
+      phaseLabel.textContent = 'เสร็จสิ้น';
+      phaseSec.textContent = 'ใจเย็นลงแล้วนะ';
+      ring.style.transition = 'transform 1.5s ease';
+      ring.style.transform = 'scale(0.88)';
+      startPauseBtn.textContent = '▶ เริ่มใหม่';
+      completeMsg.textContent = `พักสมองครบ ${selectedMinutes} นาทีแล้ว ดื่มน้ำสักอึกแล้วกลับไปลุยต่อแบบใจเย็นๆ นะ`;
+      completeCard.classList.add('show');
+      applyVolumes();
+      incrementStats();
+    }
+
+    // Event listeners
+    startPauseBtn.addEventListener('click', () => {
+      if (isRunning) pauseSession();
+      else startSession();
+    });
+
+    resetBtn.addEventListener('click', resetSession);
+
+    extendBtn.addEventListener('click', () => {
+      remainingSec = 120;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.8, audioCtx.currentTime, 0.2);
+      }
+      updateTimerUI();
+      startSession();
+    });
+
+    document.querySelectorAll('#durationGroup .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#durationGroup .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMinutes = parseInt(btn.dataset.minutes, 10);
+        resetSession();
+      });
+    });
+
+    document.querySelectorAll('#modeGroup .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeGroup .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        resetSession();
+      });
+    });
+
+    ['rainVol', 'forestVol', 'oceanVol'].forEach(id => {
+      document.getElementById(id).addEventListener('input', applyVolumes);
+    });
+
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      muteBtn.textContent = isMuted ? '🔇 ปิดเสียง' : '🔊 เปิดเสียง';
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.8, audioCtx.currentTime, 0.15);
+      }
+      applyVolumes();
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙 โหมดมืด' : '☀️ โหมดสว่าง';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (isRunning) pauseSession();
+        else startSession();
+      } else if (e.key.toLowerCase() === 'm') {
+        muteBtn.click();
+      }
+    });
+
+    updateStatsUI();
+    updateTimerUI();
+  </script>
+</body>
+</html>
